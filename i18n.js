@@ -1,6 +1,15 @@
 /* Version anglaise : traduction côté navigateur. Français par défaut ; ?lang=en ou le bouton EN. */
 (function(){
   var EN={
+"Balance":"Scale",
+"Jauge":"Gauge",
+"Annoncé":"Announced",
+"Même mesure":"Same measure",
+"Autre jeu de données":"Other dataset",
+"écart −0,011":"gap −0.011",
+"écart −0,407":"gap −0.407",
+"Façon d'afficher la mesure":"How to display the measure",
+"Balance : score annoncé contre score mesuré":"Scale: announced score against measured score",
 "Voir les démos vidéo (automatisations n8n)":"Watch the video demos (n8n automations)",
 "Quatre démos n8n en vidéo : voir les automatisations":"Four n8n demos on video: see the automations",
 "Relance automatique de factures impayées":"Automatic reminders for unpaid invoices",
