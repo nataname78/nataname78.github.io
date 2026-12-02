@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" data-en-title="Food Security Early Warning Agent: an agent that resists prompt injection" data-en-desc="An LLM agent on food security, with an MCP server, hybrid search and guardrails against prompt injection. Online demo and limits.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Security Early Warning Agent : un agent qui résiste aux injections de prompt</title>
+<meta name="description" content="Un agent LLM sur la sécurité alimentaire, avec serveur MCP, recherche hybride et garde-fous contre les injections de prompt. Démo en ligne et limites.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan Makila">
+<meta property="og:title" content="Food Security Early Warning Agent : un agent qui résiste aux injections de prompt">
+<meta property="og:description" content="Un agent LLM sur la sécurité alimentaire, avec serveur MCP, recherche hybride et garde-fous contre les injections de prompt. Démo en ligne et limites.">
+<meta property="og:url" content="https://nataname78.github.io/food-security.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://nataname78.github.io/og-portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nataname78.github.io/og-portfolio.png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f6f8; --grid:#d6e3ea; --ink:#0f2038; --muted:#51627a; --pen:#cf3a2c; --hl:#ffe55c; --card:#fbfdfe; --line:#b9cad6; --ok:#1c7a52;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; --hand:'Reenie Beanie','Segoe Print',cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--body);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hand{font-family:var(--hand);color:var(--pen);font-size:30px;line-height:1}
+mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .12em}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--muted);padding:26px 0 0;margin-bottom:34px}
+.bar a{text-decoration:none;border-bottom:1px solid var(--line)}
+.bar a:hover{background:var(--hl)}
+h1{font:800 clamp(46px,8vw,88px)/.92 var(--display);letter-spacing:-.035em;margin:0 0 14px}
+.role{font:700 clamp(19px,2.8vw,26px)/1.25 var(--display);max-width:30ch;margin:0 0 26px;text-wrap:balance}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:2px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:5px 5px 0 var(--ink);margin-bottom:10px}
+.meta div{padding:12px 16px;border-right:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line);font-size:15px}
+.meta dt{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+.meta dd{margin:0}
+.meta a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink)}
+.meta a:hover{background:var(--hl)}
+section{padding:40px 0 6px}
+h2{font:800 clamp(28px,4vw,40px)/1.05 var(--display);letter-spacing:-.025em;margin:0 0 6px}
+.kick{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+p{max-width:64ch;margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:20px 22px}
+.demo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:34px;align-items:start;margin-top:18px}
+.demo figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px;box-shadow:6px 6px 0 var(--ink)}
+.demo img{display:block;width:100%;height:auto;border-radius:4px}
+.demo figcaption{font:400 12.5px/1.4 var(--mono);color:var(--muted);margin-top:8px}
+.calls{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.calls li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.calls .n{width:30px;height:30px;border-radius:50%;background:var(--pen);color:#fff;font:700 15px/30px var(--mono);text-align:center}
+.calls h3{font:700 18px/1.2 var(--display);margin:2px 0 3px}
+.calls p{margin:0;font-size:15px;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px 18px 14px 58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;font:800 28px var(--display);color:var(--pen)}
+.steps h3{font:700 17px/1.2 var(--display);margin:0 0 3px}
+.steps p{margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:2px solid var(--ink);margin:14px 0;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1.5px dashed var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+td.v{font:500 15px var(--mono)}
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.tr{position:relative;height:22px;border:1.5px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 9.9%,var(--grid) 9.9% 10%)}
+.tr .b{position:absolute;left:0;top:0;height:100%}
+.tr .b.a{background:#aeb9c6;height:50%}
+.tr .b.c{background:var(--ink);top:50%;height:50%}
+.tr .b.c.bad{background:var(--pen)}
+.vv{font:500 13px var(--mono);text-align:right}
+.note{border-left:5px solid var(--pen);background:var(--card);padding:12px 16px;margin:16px 0;font-size:15px;max-width:68ch}
+.found{display:grid;gap:14px;margin-top:14px}
+.found .card h3{font:700 18px/1.2 var(--display);margin:0 0 4px}
+.found .card p{margin:0;font-size:15px}
+ul.lim{margin:10px 0 0;padding-left:20px;max-width:68ch}
+ul.lim li{margin:5px 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{display:inline-block;padding:11px 18px;border:2px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none;background:var(--card);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.main{background:var(--ink);color:#fff}
+.next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:48px 0 0;padding:20px 0 40px;border-top:2px dashed var(--line);font-weight:600}
+.next a{text-decoration:none;border-bottom:2px solid var(--ink)}
+.next a:hover{background:var(--hl)}
+footer{padding:0 0 40px}
+@media (max-width:760px){
+  .demo{grid-template-columns:minmax(0,1fr)}
+  .demo figure{max-width:320px}
+  .mrow{grid-template-columns:96px minmax(0,1fr) 92px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar"><a href="index.html#fiches">← Tous les projets</a></div>
+
+<header>
+  <h1>Food Security Agent</h1>
+  <p class="role">Un agent qui répond sur le risque d'insécurité alimentaire, et qu'on a essayé de piéger.</p>
+  <dl class="meta">
+    <div><dt>Outils</dt><dd>Python, MCP, RAG hybride, modèles Mistral, Streamlit</dd></div>
+    <div><dt>Données</dt><dd>8 rapports synthétiques, 12 paires question-réponse</dd></div>
+    <div><dt>Liens</dt><dd><a href="https://nathan-food-security-agent.streamlit.app/" target="_blank" rel="noopener">Démo</a> · <a href="https://github.com/nataname78/food-security-agent" target="_blank" rel="noopener">Code</a></dd></div>
+  </dl>
+</header>
+
+<main>
+<section>
+  <p class="kick">La question</p>
+  <h2>Un agent tient-il face aux injections de prompt ?</h2>
+  <p>Un agent répond aux questions d'un analyste sur le risque d'insécurité alimentaire d'une région, en s'appuyant sur des rapports et des données climatiques. Une injection de prompt, c'est un texte piégé qui tente de lui faire ignorer ses consignes.</p>
+  <div class="cta"><a class="btn main" href="https://nathan-food-security-agent.streamlit.app/" target="_blank" rel="noopener">Tester la démo ↗</a><a class="btn" href="https://github.com/nataname78/food-security-agent" target="_blank" rel="noopener">Voir le code</a></div>
+</section>
+
+<section>
+  <p class="kick">Ce que j'ai construit</p>
+  <h2>Une boucle d'agent avec des garde-fous</h2>
+  <ol class="steps"><li><h3>Boucle d'agent</h3><p>Une étape d'analyse, une passe de critique, des garde-fous et un suivi des traces.</p></li><li><h3>Serveur MCP maison</h3><p>Trois outils, utilisables en local ou testables avec l'inspecteur MCP.</p></li><li><h3>Recherche hybride</h3><p>BM25 et embeddings, fusionnés puis reclassés par un cross-encoder ; repli sur BM25 seul si les modèles ne se téléchargent pas.</p></li><li><h3>Garde-fous</h3><p>Filtre sur l'entrée, barrière avant toute action, budget de jetons.</p></li><li><h3>Raisonnement fiabilisé</h3><p>Raisonnement par exemples avec auto-cohérence (3 tirages). Traces Langfuse en option.</p></li></ol>
+</section>
+
+<section>
+  <p class="kick">Ce que j'ai mesuré</p>
+  <h2>Ce qui est testé</h2>
+  <table><thead><tr><th>Test</th><th>Nombre</th></tr></thead><tbody><tr><td>Tests d'injection</td><td class="v">5</td></tr><tr><td>Tests de garde-fous</td><td class="v">4</td></tr></tbody></table>
+  <p>Les données sont 8 rapports synthétiques écrits pour le projet (ni copiés de FEWS NET, ni de la FAO) et 12 paires question-réponse d'évaluation.</p>
+</section>
+
+<section>
+  <p class="kick">Ce qui reste limité</p>
+  <h2>Ce qui reste limité</h2>
+  <ul class="lim"><li>Les scripts d'évaluation RAGAS et de coût/latence existent, mais leurs résultats chiffrés ne sont pas encore publiés dans le dépôt.</li><li>Un corpus synthétique ne teste ni la recherche ni l'évaluation sur de vrais rapports. Des rapports publics peuvent le remplacer.</li><li>Le premier lancement a besoin d'internet pour télécharger les modèles.</li></ul>
+</section>
+
+<div class="next"><a href="index.html#fiches">← Tous les projets</a><a href="index.html#f5">Suivant : Calibration 5G →</a></div>
+</main>
+<footer><span class="hand">le code de tout ça est public.</span></footer>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>
