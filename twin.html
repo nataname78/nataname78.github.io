@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posez une question à Nathan Makila</title>
+<meta name="description" content="Une seule question à Nathan Makila, data scientist et ingénieur IA : son jumeau numérique répond d'après ses fiches de projet, avec leurs limites.">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f6f8;--grid:#d6e3ea;--ink:#0f2038;--muted:#51627a;--pen:#cf3a2c;--hl:#ffe55c;--card:#fbfdfe;--line:#b9cad6;--ok:#1c7a52;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--hand:'Reenie Beanie','Segoe Print',cursive;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.55 var(--body);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:22px 22px 60px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--muted);margin-bottom:56px}
+.bar a{text-decoration:none;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(34px,7vw,60px)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 10px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
+.sub{color:var(--muted);margin:0 0 26px;max-width:56ch}
+form{display:flex;gap:10px;flex-wrap:wrap}
+label{position:absolute;left:-9999px}
+input[type=text]{flex:1 1 320px;padding:14px 16px;font:500 17px var(--body);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink)}
+button{font:600 16px var(--body);padding:13px 20px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pen);cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chips button{font:500 14px var(--body);padding:7px 12px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;border-radius:999px}
+.chips button:hover{border-color:var(--ink)}
+#out{margin-top:30px}
+.ans{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:20px 22px;box-shadow:5px 5px 0 var(--ink)}
+.ans .q{font:500 13px var(--mono);color:var(--muted);margin:0 0 10px}
+.ans p{margin:0 0 .7em}
+.ans p:last-child{margin:0}
+.ans .src{font:400 13px var(--mono);color:var(--muted);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.ans.err{border-color:var(--pen);box-shadow:5px 5px 0 var(--pen)}
+.again{margin-top:16px;background:transparent;color:var(--ink);box-shadow:none;border-color:var(--line);font-size:14px;padding:8px 14px}
+.hand{font-family:var(--hand);color:var(--pen);font-size:30px;line-height:1}
+footer{margin-top:60px;display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;font:500 14px var(--mono);color:var(--muted)}
+footer a{border-bottom:1px solid var(--line);text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.ans{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span>Nathan Makila · jumeau numérique</span><a href="index.html">Lire le portfolio classique →</a></div>
+  <main>
+    <h1>Une seule question.<br><mark>Je réponds.</mark></h1>
+    <p class="sub">Ce jumeau est une IA : il répond d'après mes fiches de projet, avec leurs limites, et dit « ce n'est pas dans mes notes » quand il ne sait pas.</p>
+    <form id="f" autocomplete="off">
+      <label for="q">Votre question</label>
+      <input type="text" id="q" maxlength="400" placeholder="Qu'est-ce qui n'a pas marché dans vos projets ?" required>
+      <button id="go" type="submit">Demander</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Exemples de questions">
+      <button type="button">Quel est ton projet le plus solide ?</button>
+      <button type="button">Qu'est-ce qui n'a pas marché ?</button>
+      <button type="button">Quel poste cherches-tu ?</button>
+      <button type="button">Explique IDS-XAI en deux phrases</button>
+    </div>
+    <div id="out" role="status" aria-live="polite"></div>
+  </main>
+  <footer><span class="hand">à votre tour.</span><a href="index.html">portfolio</a><a href="cv.html">CV</a><a href="https://github.com/nataname78">GitHub</a><a href="mailto:nathanmakila28@gmail.com">nathanmakila28@gmail.com</a></footer>
+</div>
+<script>
+(function(){
+  // Adresse du relais (Cloudflare Worker). Vide : mode extraits, sans modèle.
+  var ENDPOINT = window.TWIN_ENDPOINT || '';
+  var f=document.getElementById('f'),q=document.getElementById('q'),go=document.getElementById('go'),out=document.getElementById('out'),chips=document.getElementById('chips');
+  var kbText=null;
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function show(question,html,cls,src){
+    out.innerHTML='<div class="ans '+(cls||'')+'"><p class="q">'+esc(question)+'</p>'+html+(src?'<p class="src">'+src+'</p>':'')+'<button type="button" class="again" id="again">Poser une autre question</button></div>';
+    document.getElementById('again').onclick=function(){out.innerHTML='';q.value='';q.focus();};
+  }
+  var ACC=new RegExp('['+String.fromCharCode(768)+'-'+String.fromCharCode(879)+']','g');
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(ACC,'')}
+  var STOP='le la les un une des de du et ou en au aux que qui quoi est es tu je il elle ton ta tes mon ma mes sur dans pour par avec sans ce cette ces quel quelle quels quelles comment pourquoi'.split(' ');
+  function excerpts(question){
+    return fetch('knowledge.txt').then(function(r){return r.text()}).then(function(t){
+      var words=norm(question).split(/[^a-z0-9]+/).filter(function(w){return w.length>2&&STOP.indexOf(w)<0});
+      if(/march|echec|rate|defaut|probleme|faibless/.test(norm(question))) words=words.concat(['reste','limite','echec','inconnu','encore','pas']);
+      var lines=t.split('\n').filter(function(l){return l.length>40});
+      var scored=lines.map(function(l,i){var n=norm(l),s=0;words.forEach(function(w){if(n.indexOf(w)>-1)s++});return {l:l,s:s,i:i}}).filter(function(x){return x.s>0});
+      scored.sort(function(a,b){return b.s-a.s||a.i-b.i});
+      return scored.slice(0,3).map(function(x){return x.l});
+    });
+  }
+  function fallback(question,why){
+    return excerpts(question).then(function(ex){
+      if(!ex.length){show(question,'<p>Ce n\'est pas dans mes notes. Écrivez-moi : <a href="mailto:nathanmakila28@gmail.com">nathanmakila28@gmail.com</a>.</p>','err');return}
+      show(question,ex.map(function(e){return '<p>'+esc(e)+'</p>'}).join(''),'', 'Extraits de mes fiches. '+why);
+    }).catch(function(){show(question,'<p>Le jumeau ne répond pas pour le moment. Le <a href="index.html">portfolio classique</a> contient tout.</p>','err')});
+  }
+  function ask(question){
+    question=question.trim(); if(!question) return;
+    go.disabled=true; out.innerHTML='<div class="ans"><p class="q">'+esc(question)+'</p><p>…</p></div>';
+    var p;
+    if(!ENDPOINT){ p=fallback(question,'Le mode conversation n\'est pas encore branché.'); }
+    else p=fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:question})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(x){
+        if(x.ok&&x.d.answer){show(question,x.d.answer.split(/\n{2,}/).map(function(a){return '<p>'+esc(a)+'</p>'}).join(''),'','Réponse d\'une IA à partir de mes fiches, pas de moi en direct. Le détail et les limites sont dans le <a href="index.html">portfolio</a>.')}
+        else if(x.d&&x.d.message&&x.d.error==='limit'||x.d&&x.d.error==='long'){show(question,'<p>'+esc(x.d.message)+'</p>','err')}
+        else return fallback(question,'Le mode conversation est indisponible.');
+      }).catch(function(){return fallback(question,'Le mode conversation est indisponible.')});
+    p.then(function(){go.disabled=false});
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();ask(q.value)});
+  [].forEach.call(chips.querySelectorAll('button'),function(b){b.addEventListener('click',function(){q.value=b.textContent;ask(b.textContent)})});
+})();
+</script>
+</body>
+</html>
