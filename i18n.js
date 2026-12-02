@@ -266,7 +266,69 @@
 "−1,1 point. Pas zéro.":"−1.1 points. Not zero.",
 "Après retrait de « Destination Port » et réentraînement à l'identique. J'ai nommé une fuite, il peut en rester.":"After removing \"Destination Port\" and retraining identically. I named one leak, there may be more.",
 "Là, ça ne tient plus.":"Here, it no longer holds.",
-"Même pipeline sur UNSW-NB15. Trois réglages testés, de 0,558 à 0,565 : le réglage ne comble pas l'écart.":"Same pipeline on UNSW-NB15. Three settings tested, from 0.558 to 0.565: tuning does not close the gap."
+"Même pipeline sur UNSW-NB15. Trois réglages testés, de 0,558 à 0,565 : le réglage ne comble pas l'écart.":"Same pipeline on UNSW-NB15. Three settings tested, from 0.558 to 0.565: tuning does not close the gap.",
+"CV de Nathan Makila, data scientist / ingénieur IA junior":"CV of Nathan Makila, data scientist / AI engineer",
+"← retour au carnet de labo":"← back to the lab notebook",
+"Data Scientist / Ingénieur IA junior":"Data Scientist / AI Engineer",
+"Master IA et science des données à aivancity. J'ai travaillé la donnée en entreprise (NLP médical, tableaux de bord, ETL), puis conçu des systèmes d'IA évalués avec rigueur : RAG, agents LLM, deep learning. Je documente aussi ce qui ne marche pas encore.":"Master's in AI and data science at aivancity. I have worked with data in industry (medical NLP, dashboards, ETL), then built AI systems evaluated with rigour: RAG, LLM agents, deep learning. I also document what doesn't work yet.",
+"Télécharger le PDF":"Download the PDF",
+"Imprimer":"Print",
+"nathanmakila28@gmail.com · nataname78.github.io · github.com/nataname78 · linkedin.com/in/nathan-makila · Permis B":"nathanmakila28@gmail.com · nataname78.github.io · github.com/nataname78 · linkedin.com/in/nathan-makila · Driving licence (category B)",
+"Projets · code public":"Projects · public code",
+"Tous":"All",
+"Agents LLM":"LLM agents",
+"ML évalué":"Evaluated ML",
+"Recherche":"Research",
+"Assistant d'analyse de PDF":"PDF analysis assistant",
+"RAG hybride BM25 + FAISS, agent ReAct, contrôle anti-hallucination.":"Hybrid RAG with BM25 + FAISS, ReAct agent, anti-hallucination check.",
+"Précision du contexte 0,58 → 0,83 · 26 tests automatisés":"Context precision 0.58 → 0.83 · 26 automated tests",
+"démo en ligne":"live demo",
+"Agent LLM":"LLM agent",
+"Serveur MCP et garde-fous contre les injections de prompt.":"MCP server and guardrails against prompt injection.",
+"5 tests d'injection · 4 tests de garde-fous":"5 injection tests · 4 guardrail tests",
+"Sécurité LLM":"LLM security",
+"Projet de fin d'études · détection d'intrusion explicable":"Final-year project · explainable intrusion detection",
+"XGBoost et FT-Transformer, explications SHAP contre LIME, test de fuite de données.":"XGBoost and FT-Transformer, SHAP vs LIME explanations, data-leakage test.",
+"F1 0,972 → 0,961 sans le port de destination · 0,565 sur un second jeu de données":"F1 0.972 → 0.961 without the destination port · 0.565 on a second dataset",
+"10 modèles open-weight, 3 611 entreprises Y Combinator : le nom de l'entreprise change-t-il la prédiction ?":"10 open-weight models, 3,611 Y Combinator companies: does the company name change the prediction?",
+"Effet −0,027 (différence de différences) · article rédigé":"Effect −0.027 (difference-in-differences) · paper written",
+"LLM open-weight":"Open-weight LLMs",
+"Économétrie":"Econometrics",
+"Projet d'équipe · article IEEE, cours AI for IoT":"Team project · IEEE paper, AI for IoT course",
+"Les probabilités d'un modèle de prévision de qualité vidéo en 5G sont-elles fiables ? GRU, recalibration, intervalles conformes, changement de site, explication par LLM.":"Are the probabilities of a 5G video-quality forecasting model reliable? GRU, recalibration, conformal intervals, site shift, LLM explanation.",
+"Erreur de calibration 0,1085 → 0,0087 · article de 10 pages et maquette jouable":"Calibration error 0.1085 → 0.0087 · 10-page paper and playable mock-up",
+"Séries temporelles":"Time series",
+"code et article":"code and paper",
+"Lab en binôme · AI for Agriculture · PyTorch":"Pair lab · AI for Agriculture · PyTorch",
+"Anomalies de culture sur images aériennes RGB + proche infrarouge. Prédictions écrites avant les expériences, ablations, évaluation sans fuite de données, calibration.":"Crop anomalies in aerial RGB + near-infrared images. Predictions written before the experiments, ablations, leakage-free evaluation, calibration.",
+"Découpage par tuile : +67 % d'optimisme (0,1038 contre 0,0620 par champ) · NDVI sans effet utile":"Tile-level split: +67% optimism (0.1038 vs 0.0620 by field) · NDVI with no useful effect",
+"Évaluation":"Evaluation",
+"code et rapport":"code and report",
+"UR5, échec documenté":"UR5, documented failure",
+"Robotique":"Robotics",
+"Un projet qui n'a pas abouti, gardé dans le carnet avec la cause de l'échec.":"A project that didn't succeed, kept in the notebook with the cause of the failure.",
+"voir la fiche":"see the sheet",
+"Expériences":"Experience",
+"Projet de recherche IA · aivancity":"AI research project · aivancity",
+"FutureGAN (3D-CNN, GAN, WGAN-GP) comparé à 14 modèles du benchmark OpenSTL (MovingMNIST, KTH), métriques harmonisées (MSE, SSIM). Écart d'un facteur 40, rapport et soutenance.":"FutureGAN (3D-CNN, GAN, WGAN-GP) compared with 14 models from the OpenSTL benchmark (MovingMNIST, KTH), harmonised metrics (MSE, SSIM). A 40× gap, report and defence.",
+"Codage médical CIM-10 automatisé : nettoyage et vectorisation de notes médicales (NLTK), réseau récurrent TensorFlow/Keras validé sur un jeu de test.":"Automated ICD-10 medical coding: cleaning and vectorising medical notes (NLTK), TensorFlow/Keras recurrent network validated on a test set.",
+"Missions data analyst":"Data analyst assignments",
+"Tableaux de bord Power BI en temps réel, scripts ETL pour centraliser des données de plusieurs systèmes, application de suivi de stock (VBA, Access, SQL).":"Real-time Power BI dashboards, ETL scripts centralising data from several systems, stock-tracking app (VBA, Access, SQL).",
+"Projet CREEP-AI · ESITC Paris":"CREEP-AI project · ESITC Paris",
+"janv. – juil. 2022":"Jan. – Jul. 2022",
+"Avis clients de concessionnaires classés par thème, 5 axes prioritaires d'amélioration, tableaux de bord Power BI sur MongoDB.":"Customer reviews from car dealerships classified by theme, 5 priority areas for improvement, Power BI dashboards on MongoDB.",
+"IA":"AI",
+"Tests de fuite":"Leakage tests",
+"BI et outils":"BI and tools",
+"Formation":"Education",
+"Diplôme d'études supérieures en IA et science des données":"Master's-level degree in AI and data science",
+", titre RNCP niveau 7 (RNCP37763)":", RNCP level 7 qualification (RNCP37763)",
+"École classée n°1 en IA et data science en France par Eduniversal (2024).":"School ranked no. 1 in AI and data science in France by Eduniversal (2024).",
+"Langues · hors écran":"Languages · off screen",
+"Français (natif)":"French (native)",
+"Anglais (professionnel)":"English (professional)",
+"Basketball (semi-pro) · plongée niveau 1 · échecs (environ 1200 Elo)":"Basketball (semi-pro) · scuba diving level 1 · chess (around 1200 Elo)",
+"le code de tout ça est public.":"the code for all of this is public."
 };
   var qs=(location.search.match(/[?&]lang=(fr|en)/)||[])[1],lang;
   try{ if(qs) localStorage.setItem('lang',qs); lang=qs||localStorage.getItem('lang')||'fr'; }catch(e){ lang=qs||'fr'; }
@@ -311,8 +373,13 @@
   }
   walk(document.body);
   var m=document.querySelector('meta[name="description"]');
-  if(m) m.setAttribute('content',"Portfolio of Nathan Makila, data scientist and AI engineer: seven projects (RAG, agents, explainable intrusion detection) with their measured results and their limits.");
-  document.title='Nathan Makila, lab notebook';
+  var isCV=!!document.querySelector('.role');
+  if(m) m.setAttribute('content',isCV?"Interactive CV of Nathan Makila: AI projects with measured results, experience, education. Available for permanent, fixed-term or freelance work, Île-de-France or remote.":"Portfolio of Nathan Makila, data scientist and AI engineer: seven projects (RAG, agents, explainable intrusion detection) with their measured results and their limits.");
+  document.title=isCV?'CV of Nathan Makila, data scientist / AI engineer':'Nathan Makila, lab notebook';
+  if(isCV&&window.fetch){
+    var pa=document.querySelector('a[href$="CV_Nathan_Makila.pdf"]');
+    if(pa){ fetch('CV_Nathan_Makila_EN.pdf',{method:'HEAD'}).then(function(r){ if(r.ok){ pa.setAttribute('href','CV_Nathan_Makila_EN.pdf'); } }).catch(function(){}); }
+  }
   var busy=false;
   new MutationObserver(function(list){
     if(busy) return; busy=true;
