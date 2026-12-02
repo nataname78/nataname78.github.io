@@ -16,8 +16,8 @@ Compétences techniques (d'après les fiches) : Python ; apprentissage automatiq
 Expérience en entreprise : data analyst / data scientist chez UIZ.CARE (sept. 2023 à mars 2024, codage médical CIM-10 automatisé par réseau récurrent) ; missions de data analyste en 2023-2024 (tableaux de bord Power BI en temps réel, scripts ETL, application de suivi de stock en VBA, Access et SQL) ; data analyst chez Custeed en 2022 (avis clients classés par thème, tableaux de bord Power BI sur MongoDB).
 Recherche et études : projet de recherche IA à aivancity en 2025 (FutureGAN contre 14 modèles OpenSTL) ; projet CREEP-AI à l'ESITC Paris en 2023 ; master IA et science des données à aivancity, 2021-2026, diplôme de niveau 7 (RNCP37763), mémoire et PFE IDS-XAI.
 Ma façon de travailler : je pose une question précise, je mesure, puis je note ce qui reste limité. Au lab agricole, nous avons écrit cinq prédictions avant les expériences, puis deux ont été réfutées. Je publie aussi mes échecs, par exemple le bras robot UR5 qui n'a encore jamais saisi le carton.
-Ce qui n'a pas marché ou reste limité : UR5 (0 prise sur 8, cause racine inconnue) ; IDS-XAI (découpage aléatoire, une seule fuite testée, le score tombe à 0,565 sur un autre jeu de données) ; DocSense (fidélité 0,57 puis 0,51, seulement 12 questions, même modèle pour générer et juger, un seul corpus) ; Food Security (corpus synthétique, résultats chiffrés non publiés) ; Name Recall (modèles de 0,5 à 4 milliards de paramètres, extrapolation aux grands modèles non mesurée).
-Ce que je veux faire ensuite : DocSense (Dockerfile, intégration continue, 50 questions ou plus, juge externe, démo en ligne) ; IDS-XAI (tester un découpage dans le temps, publier le notebook du test de fuite) ; UR5 (trouver la cause racine).
+Ce qui n'a pas marché ou reste limité : UR5 (0 prise sur 8, cause racine inconnue) ; IDS-XAI (découpage aléatoire, une seule fuite testée, le score tombe à 0,565 sur un autre jeu de données) ; DocSense (première évaluation : fidélité 0,57 puis 0,51 sur 12 questions avec le même modèle pour générer et juger ; deuxième évaluation sur 50 questions mais avec un rapport d'exemple de seulement 2 pages, donc rien de prouvé sur un gros corpus) ; Food Security (corpus synthétique, résultats chiffrés non publiés) ; Name Recall (modèles de 0,5 à 4 milliards de paramètres, extrapolation aux grands modèles non mesurée).
+Ce que je veux faire ensuite : DocSense (un gros corpus de PDF, un juge externe, la lecture des PDF scannés ; Dockerfile, intégration continue, jeu de 50 questions et démo en ligne sont déjà faits) ; IDS-XAI (tester un découpage dans le temps, publier le notebook du test de fuite) ; UR5 (trouver la cause racine).
 Anglais et langues : français natif, anglais professionnel. Ce jumeau répond en français ou en anglais selon la langue de la question.
 Certifications : TensorFlow and Keras Bootcamp, OpenCV Bootcamp, Python for Beginners (OpenCV), Google Business Intelligence (Coursera), Introduction to SQL (Simplilearn).
 Hors écran : basket en semi-pro, plongée niveau 1, échecs environ 1200 Elo.
@@ -46,9 +46,8 @@ Le projet Un assistant qui lit un rapport PDF financier et répond à des questi
 Question Peut-on faire confiance à un agent qui lit des documents financiers ?
 Fait RAG hybride BM25 + FAISS, agent ReAct, second contrôle contre les hallucinations. Il cite ses pages sources.
 Ce que j'ai trouvé L'agent retrouve bien plus souvent le bon passage d'un PDF (0,58 → 0,83) et préfère refuser de répondre plutôt qu'inventer. Un point reste à corriger : la fidélité de ses réponses a baissé (0,57 → 0,51).
-Résultat précision du contexte 0,58 → 0,83
-26 tests automatisés
-Suite Dockerfile, intégration continue, jeu de 50 questions ou plus.
+Résultat 50 questions : 37/37 réponses justes, 13/13 refus (rapport d'exemple de 2 pages)
+Suite Un gros corpus de PDF, un juge externe, la lecture des PDF scannés.
 Ce que j'ai construit
 Lecture des PDF : texte avec PyMuPDF, tableaux avec pdfplumber, découpage en morceaux de 3 200 caractères.
 Recherche hybride : BM25 et FAISS fusionnés (Reciprocal Rank Fusion), puis reclassement par un cross-encoder.
@@ -67,10 +66,10 @@ Fidélité
 0,57 → 0,51
 La baisse de fidélité vient, d'après mes notes, d'erreurs de limite de débit pendant l'évaluation : une relance hors saturation donne 0,61.
 Ce qui reste limité
-Seulement 12 questions : un résultat isolé pèse beaucoup.
-Le même modèle (Mistral) génère les réponses et les juge : biais d'auto-évaluation.
-Un seul corpus (LVMH 2022-2023), pas de Dockerfile ni d'intégration continue, pas d'OCR pour les PDF scannés.
-Prévu : 50 questions ou plus, un juge externe, Docker, GitHub Actions, une démo en ligne.
+Le jeu de 50 questions porte sur un document de 2 pages : rien n'est prouvé sur un gros corpus.
+L'ancienne évaluation (12 questions) utilisait le même modèle pour générer et juger : biais d'auto-évaluation.
+Pas d'OCR pour les PDF scannés. Dockerfile, intégration continue et démo en ligne sont en place.
+Prévu : un gros corpus, un juge externe.
 Compétences
 Python RAG FAISS BM25 agents ReAct évaluation LLM pytest
 Name Recall, Not Prediction
@@ -276,3 +275,6 @@ Plongée , niveau 1.
 si un de ces défauts vous parle,
 Écrivons-nous.
 nathanmakila28@gmail.com · Île-de-France ou remote · CDI, CDD ou mission
+
+
+Page détaillée DocSense (docsense.html) : la question (peut-on faire confiance à un agent qui lit des documents financiers), ce que ça donne (réponse sourcée puis refus sur la démo), comment ça marche en cinq étapes, évaluation sur 50 questions (37/37 réponses justes, 100 % de bon passage retrouvé, 13/13 refus corrects, notées par des règles simples sans modèle-juge), première évaluation sur 12 questions, et trois défauts trouvés en route : le modèle par défaut n'existait plus (erreur 404), une connexion IPv6 cassée sur la machine de Nathan (170 s par appel contre 0,1 s en IPv4, évaluation de 2 h à 2 min, contournée dans le script d'évaluation seulement), et une règle de notation erronée (48 sur 50 au premier passage, deux faux échecs de la règle, puis 50 sur 50 après correction). Le build Docker est testé par GitHub Actions. Le wiki GitHub de DocSense décrit l'architecture, l'évaluation, le déploiement et les limites.
