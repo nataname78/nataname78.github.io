@@ -1,0 +1,258 @@
+NOTES SUR NATHAN MAKILA (source unique du jumeau numérique)
+Nathan Makila, data scientist / ingénieur IA. Master IA et science des données à aivancity (Paris-Cachan), 2021-2026, diplôme niveau 7 (RNCP37763).
+Recherche : CDI, CDD ou mission, en Île-de-France ou à distance. Contact : nathanmakila28@gmail.com. LinkedIn : linkedin.com/in/nathan-makila. GitHub : github.com/nataname78. Portfolio : nataname78.github.io.
+Langues : français (natif), anglais (professionnel). Certifications : TensorFlow and Keras Bootcamp, OpenCV Bootcamp, Python for Beginners (OpenCV), Google Business Intelligence (Coursera), Introduction to SQL (Simplilearn).
+Projets d'équipe : « Calibration d'un jumeau 5G » (équipe de six, cours AI for IoT) et le lab Agriculture (en binôme) : ils sont à dire comme tels.
+
+--- CONTENU DU PORTFOLIO ---
+CARNET DE LABO · N°1 · NOVEMBRE 2026
+Disponible : CDI, CDD ou mission · Île-de-France ou remote
+Nathan
+Makila
+Je construis des systèmes d'IA, puis je cherche ce qui peut les faire mentir .
+Master IA et science des données à aivancity. J'ai d'abord travaillé la donnée en entreprise (UIZ.CARE, Custeed, missions Power BI), puis je me suis tourné vers les systèmes d'IA : agents, RAG, modèles évalués avec rigueur. Je cherche un poste de data scientist ou d'ingénieur IA, en CDI, CDD ou mission, en Île-de-France ou à distance.
+nathanmakila28@gmail.com
+Expérience n°1 · IDS-XAI
+Mon modèle détecte les attaques réseau à 97 %. Est-ce que je dois y croire ?
+Jeu d'origine, CIC-IDS2017 F1 0,972
+Sans la variable « port de destination » F1 0,961
+Même pipeline, autre jeu : UNSW-NB15 F1 0,565
+0,972
+Les fiches
+sept projets, avec leurs défauts
+Chaque fiche pose une question, dit ce que j'ai fait, donne le résultat, et note ce qui reste faux ou inconnu. Le code est public.
+DocSense
+Le projet Un assistant qui lit un rapport PDF financier et répond à des questions en citant ses pages sources. Le but : qu'il dise « je ne sais pas » quand l'information n'est pas dans le document, au lieu d'inventer.
+Question Peut-on faire confiance à un agent qui lit des documents financiers ?
+Fait RAG hybride BM25 + FAISS, agent ReAct, second contrôle contre les hallucinations. Il cite ses pages sources.
+Ce que j'ai trouvé L'agent retrouve bien plus souvent le bon passage d'un PDF (0,58 → 0,83) et préfère refuser de répondre plutôt qu'inventer. Un point reste à corriger : la fidélité de ses réponses a baissé (0,57 → 0,51).
+Résultat précision du contexte 0,58 → 0,83
+26 tests automatisés
+Suite Dockerfile, intégration continue, jeu de 50 questions ou plus.
+Ce que j'ai construit
+Lecture des PDF : texte avec PyMuPDF, tableaux avec pdfplumber, découpage en morceaux de 3 200 caractères.
+Recherche hybride : BM25 et FAISS fusionnés (Reciprocal Rank Fusion), puis reclassement par un cross-encoder.
+Agent ReAct à 6 outils, dont un outil pour lire un chiffre exact dans un tableau. Sa trace de raisonnement est visible dans l'interface.
+Contrôle anti-hallucination : consignes strictes et, en option, un second modèle qui remplace la réponse par un refus si une affirmation n'est pas appuyée.
+Évaluation : V2.7 (gris) contre V3 (foncé), 12 questions
+Pertinence
+0,88 → 0,90
+Précision ctx.
+0,58 → 0,83
+Rappel ctx.
+0,56 → 0,75
+Qualité refus
+1,00
+Fidélité
+0,57 → 0,51
+La baisse de fidélité vient, d'après mes notes, d'erreurs de limite de débit pendant l'évaluation : une relance hors saturation donne 0,61.
+Ce qui reste limité
+Seulement 12 questions : un résultat isolé pèse beaucoup.
+Le même modèle (Mistral) génère les réponses et les juge : biais d'auto-évaluation.
+Un seul corpus (LVMH 2022-2023), pas de Dockerfile ni d'intégration continue, pas d'OCR pour les PDF scannés.
+Prévu : 50 questions ou plus, un juge externe, Docker, GitHub Actions, une démo en ligne.
+Compétences
+Python RAG FAISS BM25 agents ReAct évaluation LLM pytest
+Name Recall, Not Prediction
+Le projet Une expérience de recherche sur les modèles de langage, les IA qui écrivent du texte. Je leur demande si une startup Y Combinator réussira, d'abord avec le nom de l'entreprise, puis sans, pour voir si leur score vient d'une vraie prédiction ou d'un souvenir.
+Question Un LLM prédit-il le succès d'une startup, ou connaît-il simplement son nom ?
+Fait 3 611 entreprises Y Combinator, 10 modèles open-weight, article de recherche rédigé.
+Ce que j'ai trouvé Pour les entreprises les plus anciennes, donner son nom à l'entreprise améliore la prédiction du modèle : il semble la reconnaître. Pour les récentes, ça ne change rien. Sans le nom, les modèles devinent à peine mieux que le hasard.
+Résultat effet −0,027 (différence de différences)
++0,027 mesuré sur les lots 2010–2016
+Le piège Un score qui monte peut venir de la mémoire, pas de la prédiction.
+Comment j'ai mesuré
+10 modèles open-weight, de 0,5 à 4 milliards de paramètres.
+3 611 entreprises de 25 promotions Y Combinator, notées deux fois : avec le nom, puis sans le nom ni ses variantes, dans la consigne et dans la description.
+Score = probabilité de répondre « oui » plutôt que « non » à une question, lue en un seul passage, ce qui évite les notes à égalité d'une réponse chiffrée.
+Évaluation par promotion (AUC), car les taux de réussite varient d'une cohorte à l'autre.
+Effet du nom sur l'AUC (intervalle de confiance à 95 %)
+Lots 2010–2016
++0,027
+Lots 2017–2022
+−0,000
+Différence
+−0,027
+Intervalles : [+0,011 ; +0,040], [−0,009 ; +0,009] et [−0,043 ; −0,010]. Sans le nom, l'AUC reste entre 0,41 et 0,53, proche du hasard.
+Ce qui reste limité
+Les modèles testés sont bien plus petits que ceux de l'affirmation auditée. Extrapoler à de plus grands modèles (environ +0,16 à 600 milliards) est une projection, pas une mesure.
+Les descriptions d'entreprise sont celles d'aujourd'hui, pas celles de la date de chaque promotion. Le succès est une étiquette grossière, et seules des entreprises Y Combinator sont étudiées.
+Deux erreurs de mesure repérées et corrigées : une échelle d'entiers dégénérée et un bloc de raisonnement des modèles Qwen3. Les résultats Qwen3 non corrigés sont exclus.
+Une hypothèse n'a pas tenu avec plus de modèles : le déplacement de la fenêtre de mémorisation vers les promotions récentes (+0,007).
+Compétences
+Python évaluation de LLM statistiques AUC intervalles de confiance différence de différences rédaction scientifique (LaTeX)
+IDS-XAI
+Le projet Mon projet de fin d'études : un programme qui repère les attaques dans le trafic d'un réseau informatique, et des outils qui expliquent pourquoi il classe un trafic comme une attaque. Je cherche surtout à savoir si son excellent score est fiable.
+Question Le score d'un détecteur d'intrusion vient-il du modèle ou du jeu de données ?
+Fait XGBoost et FT-Transformer sur CIC-IDS2017 et UNSW-NB15, explications SHAP contre LIME, test de fuite.
+Ce que j'ai trouvé Le score de 0,972 baisse peu (−1,1 point) quand je retire une variable suspecte, mais s'effondre à 0,565 sur un autre jeu de données. Régler le modèle ne comble pas l'écart : le problème vient plutôt des données.
+Résultat F1 0,972 → 0,961 sans le port
+0,565 sur UNSW-NB15
+stabilité SHAP 1,00 · LIME 0,56
+À faire Découpage temporel pas encore testé. Notebook du test de fuite non publié.
+Ce que j'ai construit
+Quatre modèles comparés classe par classe : Random Forest, XGBoost (réglé avec Optuna), réseau profond et FT-Transformer.
+SHAP et LIME comparés selon trois critères : stabilité, fidélité, plausibilité.
+Un test de fuite : retirer « port de destination » et tout réentraîner à l'identique.
+Un test de généralisation sur un second jeu de données, UNSW-NB15.
+SHAP contre LIME
+Critère SHAP LIME
+Stabilité (Jaccard) 1,00 0,56
+Fidélité (AOPC) 0,119 0,115
+Plausibilité (variables liées à la cybersécurité) 93,2 % 88,1 %
+Sur UNSW-NB15 : précision 0,767, F1 macro 0,565. Trois réglages testés, de 0,558 à 0,565.
+Ce qui reste limité
+Le découpage entre entraînement et test est aléatoire. Un découpage dans le temps, plus proche d'un vrai déploiement, reste à tester.
+Je n'ai cherché qu'une seule fuite de données, et le notebook de ce test n'est pas publié.
+Compétences
+Python XGBoost PyTorch FT-Transformer SHAP LIME Optuna scikit-learn
+Food Security Early Warning Agent
+Le projet Un agent qui répond aux questions d'un analyste sur le risque d'insécurité alimentaire d'une région, en s'appuyant sur des rapports et des données climatiques, avec des garde-fous contre les injections de prompt.
+Question Un agent tient-il face aux injections de prompt ?
+Fait Serveur MCP, garde-fous, tests d'injection, scripts d'évaluation RAGAS, de coût et de latence.
+Résultat 5 tests d'injection + 4 tests de garde-fous
+Limite Corpus synthétique, et résultats chiffrés d'évaluation non publiés.
+Ce que j'ai construit
+Boucle d'agent : une étape d'analyse, une passe de critique, des garde-fous et un suivi des traces.
+Serveur MCP maison à 3 outils, utilisable en local ou testable avec l'inspecteur MCP.
+Recherche hybride BM25 et embeddings, fusionnés puis reclassés par un cross-encoder ; repli sur BM25 seul si les modèles ne se téléchargent pas.
+Garde-fous : filtre sur l'entrée, barrière avant toute action, budget de jetons.
+Raisonnement par exemples avec auto-cohérence (3 tirages). Modèles Mistral. Traces Langfuse en option.
+Données et tests
+8 rapports synthétiques écrits pour le projet (ni copiés de FEWS NET, ni de la FAO) et 12 paires question-réponse d'évaluation.
+Les scripts d'évaluation RAGAS et de coût/latence existent, mais leurs résultats ne sont pas encore publiés dans le dépôt.
+Ce qui reste limité
+Un corpus synthétique ne teste ni la recherche ni l'évaluation sur de vrais rapports. Des rapports publics peuvent le remplacer.
+Le premier lancement a besoin d'internet pour télécharger les modèles.
+Compétences
+Python agents LLM MCP RAG hybride garde-fous tests de sécurité RAGAS Langfuse
+Calibration d'un jumeau 5G
+Le projet Un « jumeau » numérique prévoit si la qualité d'une vidéo en 1080p sur un réseau 5G va chuter, et donne une probabilité. Nous avons vérifié si cette probabilité veut dire quelque chose : une alerte annoncée à 80 % se produit-elle vraiment huit fois sur dix ? Projet à six pour le cours AI for IoT (aivancity), rendu sous forme d'article au format IEEE, avec une maquette jouable.
+Question La confiance annoncée par un modèle de prévision réseau est-elle fiable, et le reste-t-elle quand les conditions changent ?
+Fait Jeu public 5G-QoERA rejoué dans l'ordre du temps, découpé en trois parties chronologiques. Modèles comparés : régression logistique, forêt aléatoire, boosting, GRU, LSTM, Transformer. Recalibration, intervalles conformes, changements de site et de période, couche d'explication par LLM.
+Ce que nous avons trouvé Un bon score ne garantit pas une bonne calibration. L'erreur de calibration brute est divisée par plus de dix entre la régression logistique et un GRU, et la recalibration isotonique l'efface presque sans toucher à la capacité du modèle de séparer les cas. En revanche, elle réduit de moitié les alertes anticipées, et quand on change de site la calibration se dégrade environ dix fois plus vite que la précision.
+Résultat erreur de calibration 0,1085 → 0,0087
+boosting recalibré : 0,0588 → 0,0038
+maquette jouable fondée sur le vrai modèle
+Livrables Article de 10 pages, notebooks reproductibles, maquette. Lire l'article ↗
+Ce qui a été construit
+Un rejeu chronologique du jeu de données, avec trois découpages dans le temps pour que la recalibration ne soit jamais ajustée sur les données d'entraînement ou de test.
+Des modèles de référence et des réseaux récurrents (GRU, LSTM, BiLSTM) et un Transformer, comparés avec les mêmes découpages. Recalibration par Platt et par régression isotonique, intervalles de prédiction conformes.
+Deux études de changement de conditions : d'un site à un autre, et sur dix jours d'un même site.
+Une couche d'explication par LLM, évaluée sur 20 cas jugés à la main, puis refaite avec des outils déterministes qui calculent les chiffres au lieu de les faire générer.
+Une maquette jouable : une ville avec des taxis et des antennes 5G, dont la chaîne de prédiction (GRU, sigmoïde, isotonique) est le vrai modèle, porté en JavaScript et vérifié contre PyTorch (écart maximal d'environ 1e-5).
+Erreur de calibration brute (ECE, plus bas = mieux)
+Rég. logistique
+0,1085
+Boosting
+0,0588
+GRU, fenêtre 10
+0,0313
+GRU, fenêtre 20
+0,0087
+Recalibré iso.
+0,0588 → 0,0038
+L'ECE mesure l'écart moyen entre la confiance annoncée et la fréquence réelle. Dans la dernière ligne, gris : avant recalibration, foncé : après.
+Cadre de l'étude
+Le score de qualité du jeu de données est calculé à partir des conditions réseau, pas collecté auprès de spectateurs.
+Une station de base pour les études sur un site, quatre pour le changement de site, dix jours pour l'étude dans le temps.
+Résultats issus d'un seul entraînement par configuration ; deux configurations à moins d'un point de F1 sont traitées comme équivalentes.
+Compétences
+Python PyTorch séries temporelles calibration prédiction conforme évaluation de LLM LaTeX travail en équipe
+Anomalies agricoles vues du ciel
+Le projet Un modèle qui repère des anomalies de culture (sécheresse, carence, mauvaises herbes, dégâts d'orage…) sur des images aériennes de champs, en lumière visible et en proche infrarouge. Les prédictions ont été écrites avant les expériences, puis comparées aux mesures. Lab du cours AI for Agriculture & Environment (aivancity).
+Question Qu'est-ce qui améliore vraiment la segmentation sur un jeu très déséquilibré, et quelle part du score vient d'une évaluation trop favorable ?
+Fait Lab réalisé en binôme. Segmentation en PyTorch (U-Net et DeepLabv3+), 8 401 tuiles découpées par champ, grille de 8 configurations sur 3 graines, métriques codées à la main.
+Ce que le lab a montré Sur cinq prédictions écrites à l'avance, deux sont réfutées : l'indice NDVI n'aide pas (il se déduit déjà des bandes), et les pertes Dice et Tversky ne battent pas la cross-entropy pondérée. Découper par tuile au lieu de par champ gonfle le score de 67 %. Le modèle est trop confiant : filtrer sur sa confiance fait baisser la précision.
+Résultat découpage par tuile 0,1038 contre 0,0620 par champ
+DeepLabv3+ : +0,0266 de mIoU sur U-Net
+erreur de calibration (ECE) 0,16
+Livrables Rapport de 8 pages, carnet, chiffres bruts.
+Ce qui a été construit
+Un pipeline de données multi-canaux : RGB, proche infrarouge et masques de validité, avec un découpage par champ sans champ commun entre entraînement, validation et test.
+IoU, Dice et mIoU codés à la main. Deux références : un seuil sur le NDVI et une forêt aléatoire.
+Huit configurations (C1 à C8) où un seul facteur change à la fois : bande NIR, indice NDVI, fonction de perte (pondérée, Dice, Focal, Tversky), architecture.
+Huit cas d'erreur types lus d'un point de vue agronomique, robustesse à des perturbations (flou, bruit, luminosité, suppression du NIR), calibration, et seuil de décision à coûts asymétriques (0,65).
+mIoU de test selon la configuration (moyenne de 3 graines)
+U-Net RGB
+0,0517
++ NIR
+0,0620
++ NDVI
+0,0525
+Perte Focal
+0,0748
+DeepLabv3+
+0,0886
+Un seul facteur change à chaque ligne : le NIR par rapport au RVB, puis le NDVI, la perte Focal et DeepLabv3+ par rapport à la configuration NIR.
+Découpage par champ contre par tuile
+Par champ
+0,0620
+Par tuile
+0,1038
+Des morceaux d'un même champ se retrouvent à la fois en entraînement et en test : +67 % d'optimisme.
+Cadre de l'étude
+Chaque cellule est entraînée 8 époques sur 600 tuiles : les valeurs absolues sont faibles, seules les comparaisons comptent.
+Les classes rares (tempête, semis manqué, eau, voie d'eau, bord de champ, plantes doubles) ont un IoU proche de zéro.
+Un seul jeu de données (Agriculture-Vision, version réduite) : pas de garantie pour une autre région ou saison.
+Compétences
+Python PyTorch segmentation d'images U-Net DeepLabv3+ évaluation sans fuite calibration analyse d'erreurs travail en binôme
+Échec documenté
+UR5, prise par ventouse
+Le projet Un bras robot industriel (UR5), simulé sur ordinateur, censé saisir un carton avec une ventouse puis le déposer ailleurs. Dans la simulation, il ne l'a encore jamais saisi.
+Question Pourquoi un bras simulé ne saisit-il jamais le carton ?
+Fait Simulation PyBullet de prise et dépose. Mesure de la distance entre l'effecteur et le carton en fin de descente, essai par essai.
+Ce que j'ai trouvé Le bras n'arrive jamais assez près du carton : il s'arrête à 14, 68 ou 113 cm, au lieu des 2 cm nécessaires. Je sais où ça casse, pas encore pourquoi.
+Résultat 0 prise sur 8 essais
+effecteur à 14, 68 ou 113 cm du carton, pour un seuil de contact de 2 cm
+Inconnu La cause racine. Hypothèses notées dans le dépôt : zone de travail, posture de repos, limites articulaires, décalage du repère de l'effecteur.
+Où s'arrête l'effecteur, sur 8 essais terminés (cm)
+seuil : 2 cm
+14 68 113
+Pourquoi aucune prise n'est comptée
+La ventouse ne s'active que si un carton est à moins de 2 cm. Comme l'effecteur reste bien plus loin, la liaison de succion n'est jamais créée : 0 prise sur 8. Sur 12 lancements, 4 n'ont écrit aucun essai.
+Soulèvement mesuré de −5,6 à 0,0 mm. Erreur de dépose de 25,5 à 30,1 cm.
+Ce que j'ai construit
+Scène PyBullet avec bras UR5 et ventouse, enregistrement des essais et traçage des résultats.
+Un tableau d'essais qui sépare ce qui est mesuré de ce qui est supposé.
+Compétences
+Python PyBullet robotique diagnostic expérimental
+Ce qui ne marche pas encore
+je préfère le dire avant vous
+Fiche 07 UR5 La prise robotique échoue. Je sais où (l'effecteur n'atteint pas sa cible), je ne sais pas encore pourquoi.
+Fiche 03 IDS-XAI Mes scores de détection d'intrusion reposent sur un découpage aléatoire. Un découpage dans le temps, plus proche d'un vrai déploiement, reste à tester.
+Fiche 03 IDS-XAI Je n'ai testé qu'une seule fuite de données. Il peut y en avoir d'autres, et les erreurs d'étiquettes connues de CIC-IDS2017 jouent aussi.
+Journal
+de l'analyse à l'IA évaluée
+Du plus récent au plus ancien.
+2025
+Projet de recherche IA, aivancity. FutureGAN face à 14 modèles du benchmark OpenSTL sur MovingMNIST et KTH. Métriques harmonisées (MSE, SSIM), rapport et soutenance.
+Évaluation de FutureGAN (réseau convolutif 3D entraîné en GAN, avec une perte WGAN-GP) face à 14 modèles de référence du benchmark OpenSTL, dont PredRNN++, SimVP et ConvLSTM, sur MovingMNIST et KTH. Harmonisation des métriques (MSE, SSIM), mise en évidence d'un écart d'un facteur 40, recommandations d'amélioration, rapport final et soutenance.
+PyTorch GAN CNN 3D benchmarking rédaction scientifique
+écart ×40
+sept. 2023 – mars 2024
+Data analyst / data scientist, UIZ.CARE. Codage médical CIM-10 automatisé : traitement de notes médicales et réseau récurrent TensorFlow/Keras.
+Nettoyage, normalisation et vectorisation de notes médicales (traitement du langage), puis réseau de neurones récurrent pour attribuer automatiquement les codes de diagnostic CIM-10, validé sur un jeu de test avant mise en production.
+TensorFlow/Keras RNN NLTK scikit-learn
+2023 – 2024
+Missions data analyst. Tableaux de bord Power BI en temps réel, scripts ETL, application de suivi de stock en VBA, Access et SQL.
+Tableaux de bord Power BI en temps réel pour des indicateurs commerciaux et opérationnels, scripts d'automatisation qui centralisent et nettoient les données de plusieurs systèmes internes, et une application de suivi de stock en VBA, Access et SQL.
+Power BI SQL Python (Pandas) ETL VBA Access Git
+2023
+Projet CREEP-AI, ESITC Paris. Déformation différée du béton : KNN, régression logistique, SVC et arbres de décision comparés.
+Analyse prédictive de la déformation différée de structures en béton : quatre approches de classification comparées pour retenir la plus adaptée.
+scikit-learn Pandas Matplotlib Seaborn
+2022
+Data analyst, Custeed. Avis clients de concessionnaires automobiles classés par thème, 5 axes prioritaires, tableaux de bord Power BI sur MongoDB.
+Classification et analyse thématique d'avis clients de concessionnaires automobiles, qui font ressortir 5 axes prioritaires d'amélioration, et tableaux de bord Power BI connectés à MongoDB pour suivre la perception client.
+Python Power BI MongoDB
+2021 – 2026
+Master IA et science des données, aivancity. Diplôme de niveau 7 (RNCP37763), mémoire et PFE IDS-XAI.
+Hors écran
+trois choses que je pratique
+Basket , en semi-pro.
+Plongée , niveau 1.
+Échecs , environ 1200 Elo.
+si un de ces défauts vous parle,
+Écrivons-nous.
+nathanmakila28@gmail.com · Île-de-France ou remote · CDI, CDD ou mission
