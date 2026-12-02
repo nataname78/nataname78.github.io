@@ -68,7 +68,7 @@ footer a{border-bottom:1px solid var(--line);text-decoration:none}
 <script>
 (function(){
   // Adresse du relais (Cloudflare Worker). Vide : mode extraits, sans modèle.
-  var ENDPOINT = window.TWIN_ENDPOINT || '';
+  var ENDPOINT = window.TWIN_ENDPOINT || 'https://nathan-twin.nathanmakila28.workers.dev';
   var f=document.getElementById('f'),q=document.getElementById('q'),go=document.getElementById('go'),out=document.getElementById('out'),chips=document.getElementById('chips');
   var kbText=null;
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
