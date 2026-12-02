@@ -425,6 +425,8 @@
 "de l'analyste":"from the analyst",
 "sur l'entrée":"on the input",
 "hybride":"hybrid",
+"Retrouver":"Retrieve",
+"les passages":"the passages",
 "toute action":"any action",
 "Budget de jetons sur toute la boucle":"Token budget over the whole loop",
 "Ma première note de DocSense était fausse : c'était ma règle de notation qui se trompait, pas le modèle. Je corrige, et je le dis.":"My first DocSense score was wrong: it was my scoring rule that was mistaken, not the model. I fix it, and I say so.",
