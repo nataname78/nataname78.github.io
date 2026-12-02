@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr" data-en-title="n8n automations: four demos actually run" data-en-desc="Four n8n workflows run end to end on fictional data: invoice reminders, email sorting (with and without AI), price monitoring. With their limits.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatisations n8n : quatre démos exécutées pour de vrai</title>
+<meta name="description" content="Quatre workflows n8n exécutés de bout en bout sur des données fictives : relance de factures, tri d'e-mails (avec et sans IA), veille de prix. Avec leurs limites.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan Makila">
+<meta property="og:title" content="Automatisations n8n : quatre démos exécutées pour de vrai">
+<meta property="og:description" content="Quatre workflows n8n exécutés de bout en bout sur des données fictives : relance de factures, tri d'e-mails (avec et sans IA), veille de prix. Avec leurs limites.">
+<meta property="og:url" content="https://nataname78.github.io/automatisations.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://nataname78.github.io/og-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nataname78.github.io/og-portfolio.png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f6f8; --grid:#d6e3ea; --ink:#0f2038; --muted:#51627a; --pen:#cf3a2c; --hl:#ffe55c; --card:#fbfdfe; --line:#b9cad6; --ok:#1c7a52;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; --hand:'Reenie Beanie','Segoe Print',cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--body);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hand{font-family:var(--hand);color:var(--pen);font-size:30px;line-height:1}
+mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .12em}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--muted);padding:26px 0 0;margin-bottom:34px}
+.bar a{text-decoration:none;border-bottom:1px solid var(--line)}
+.bar a:hover{background:var(--hl)}
+h1{font:800 clamp(46px,8vw,88px)/.92 var(--display);letter-spacing:-.035em;margin:0 0 14px}
+.role{font:700 clamp(19px,2.8vw,26px)/1.25 var(--display);max-width:30ch;margin:0 0 26px;text-wrap:balance}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:2px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:5px 5px 0 var(--ink);margin-bottom:10px}
+.meta div{padding:12px 16px;border-right:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line);font-size:15px}
+.meta dt{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+.meta dd{margin:0}
+.meta a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink)}
+.meta a:hover{background:var(--hl)}
+section{padding:40px 0 6px}
+h2{font:800 clamp(28px,4vw,40px)/1.05 var(--display);letter-spacing:-.025em;margin:0 0 6px}
+.kick{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+p{max-width:64ch;margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:20px 22px}
+.demo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:34px;align-items:start;margin-top:18px}
+.demo figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px;box-shadow:6px 6px 0 var(--ink)}
+.demo img{display:block;width:100%;height:auto;border-radius:4px}
+.demo figcaption{font:400 12.5px/1.4 var(--mono);color:var(--muted);margin-top:8px}
+.calls{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.calls li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.calls .n{width:30px;height:30px;border-radius:50%;background:var(--pen);color:#fff;font:700 15px/30px var(--mono);text-align:center}
+.calls h3{font:700 18px/1.2 var(--display);margin:2px 0 3px}
+.calls p{margin:0;font-size:15px;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px 18px 14px 58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;font:800 28px var(--display);color:var(--pen)}
+.steps h3{font:700 17px/1.2 var(--display);margin:0 0 3px}
+.steps p{margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:2px solid var(--ink);margin:14px 0;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1.5px dashed var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+td.v{font:500 15px var(--mono)}
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.tr{position:relative;height:22px;border:1.5px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 9.9%,var(--grid) 9.9% 10%)}
+.tr .b{position:absolute;left:0;top:0;height:100%}
+.tr .b.a{background:#aeb9c6;height:50%}
+.tr .b.c{background:var(--ink);top:50%;height:50%}
+.tr .b.c.bad{background:var(--pen)}
+.vv{font:500 13px var(--mono);text-align:right}
+.note{border-left:5px solid var(--pen);background:var(--card);padding:12px 16px;margin:16px 0;font-size:15px;max-width:68ch}
+.found{display:grid;gap:14px;margin-top:14px}
+.found .card h3{font:700 18px/1.2 var(--display);margin:0 0 4px}
+.found .card p{margin:0;font-size:15px}
+ul.lim{margin:10px 0 0;padding-left:20px;max-width:68ch}
+ul.lim li{margin:5px 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{display:inline-block;padding:11px 18px;border:2px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none;background:var(--card);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.main{background:var(--ink);color:#fff}
+.next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:48px 0 0;padding:20px 0 40px;border-top:2px dashed var(--line);font-weight:600}
+.next a{text-decoration:none;border-bottom:2px solid var(--ink)}
+.next a:hover{background:var(--hl)}
+footer{padding:0 0 40px}
+@media (max-width:760px){
+  .demo{grid-template-columns:minmax(0,1fr)}
+  .demo figure{max-width:320px}
+  .mrow{grid-template-columns:96px minmax(0,1fr) 92px}
+}
+.vgrid{display:grid;gap:22px;margin-top:16px}.vcard{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px;box-shadow:5px 5px 0 var(--ink)}.vcard video{width:100%;border:2px solid var(--ink);border-radius:6px;background:#0f2038}.vcard h3{font:700 19px/1.2 var(--display);margin:2px 0 6px}.vcard p{margin:0 0 8px;font-size:15px}.vcard .lm{border-left:4px solid var(--pen);padding-left:10px;color:var(--muted);font-size:14px}@media (max-width:760px){.vcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar"><a href="index.html#fiches">← Tous les projets</a></div>
+
+<header>
+  <h1>Automatisations</h1>
+  <p class="role">Quatre workflows n8n, exécutés de bout en bout sur des données fictives.</p>
+  <dl class="meta">
+    <div><dt>Outils</dt><dd>n8n, serveur d'e-mails de test, Gemini (une démo)</dd></div>
+    <div><dt>Données</dt><dd>Fictives : e-mails, factures, boutique</dd></div>
+  </dl>
+</header>
+
+<main>
+<section>
+  <p class="kick">La question</p>
+  <h2>Que peut-on automatiser, et comment le vérifier ?</h2>
+  <p>Chaque démo a été exécutée dans n8n, de l'entrée au résultat. Les vidéos montrent ce résultat ; les limites sont écrites sous chacune, pour ne rien promettre de plus que ce qui a été vu.</p>
+</section>
+
+<section>
+  <p class="kick">Les démos</p>
+  <h2>Quatre cas, quatre vidéos</h2>
+  <div class="vgrid">
+<div class="vcard"><video controls preload="metadata" playsinline muted src="demo_relance_factures.mp4" aria-label="Vidéo de la démo de relance de factures"></video><div><h3>Relance automatique de factures impayées</h3><p>5 factures fictives, un tri par retard : rappel amical jusqu'à 7 jours, relance de 8 à 30 jours, alerte au dirigeant au-delà de 30 jours. Résultat : 3 e-mails aux bons destinataires ; la facture payée et celle pas encore échue sont ignorées.</p><p class="lm">Une règle simple, sans IA, volontairement.</p></div></div>
+<div class="vcard"><video controls preload="metadata" playsinline muted src="demo_tri_emails.mp4" aria-label="Vidéo de la démo de tri d'e-mails"></video><div><h3>Tri automatique des e-mails</h3><p>8 e-mails fictifs classés par mots-clés : 1 urgent, 2 devis, 2 factures, 2 newsletters, 1 autre. 4 e-mails envoyés : une alerte, deux accusés de réception, un résumé du matin.</p><p class="lm">Les mots-clés peuvent se tromper sur les cas ambigus. La lecture d'une vraie boîte (Gmail, IMAP) n'est pas testée.</p></div></div>
+<div class="vcard"><video controls preload="metadata" playsinline muted src="demo_tri_emails_ia.mp4" aria-label="Vidéo de la démo de tri d'e-mails avec IA"></video><div><h3>Tri d'e-mails avec une étape IA</h3><p>Les règles classent d'abord ; seuls les e-mails « Autre » partent vers Gemini, qui renvoie une catégorie et un résumé d'une phrase. 10 e-mails fictifs dont 3 ambigus : classés correctement lors d'un test réel.</p><p class="lm">Dans la vidéo, un petit serveur local rejoue les vraies réponses de Gemini enregistrées lors de ce test : l'appel filmé n'est pas en direct. Si l'IA ne répond pas, l'e-mail reste « Autre ».</p></div></div>
+<div class="vcard"><video controls preload="metadata" playsinline muted src="demo_veille_prix.mp4" aria-label="Vidéo de la démo de veille de prix"></video><div><h3>Veille de prix concurrents</h3><p>3 pages d'une boutique fictive « Cuisine & Co » lues, 18 produits extraits et comparés à nos prix fictifs : 5 sont moins chers chez le concurrent (de −2 à −10 €). Un CSV est joint à l'e-mail de synthèse.</p><p class="lm">Site fictif servi en local. Sur un vrai site : conditions d'utilisation, robots.txt, RGPD, et maintenance si la page change.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="kick">Ce qui reste limité</p>
+  <h2>Ce que ces démos ne prouvent pas</h2>
+  <ul class="lim">
+    <li>Les données et les adresses sont fictives, et les envois sont testés sur un serveur d'e-mails local, pas sur Gmail ou Outlook.</li>
+    <li>Ce sont des workflows simples, de 5 à 21 blocs : ils montrent des cas concrets, pas de la complexité.</li>
+    <li>Aucun gain de temps chiffré : il se mesure sur le cas réel d'un client.</li>
+  </ul>
+</section>
+
+<div class="next"><a href="index.html#fiches">← Tous les projets</a><a href="index.html">Retour à l'accueil →</a></div>
+</main>
+<footer><span class="hand">le code de tout ça est public.</span></footer>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>
