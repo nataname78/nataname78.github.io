@@ -54,11 +54,12 @@ button[disabled]{opacity:.6;cursor:wait}
 footer{margin-top:60px;display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;font:500 14px var(--mono);color:var(--muted)}
 footer a{border-bottom:1px solid var(--line);text-decoration:none}
 @media (prefers-reduced-motion:no-preference){.ans{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.langsw a{text-decoration:none;color:var(--muted,#777);border:0}.langsw a[aria-current]{color:var(--ink,#111);font-weight:600;border-bottom:2px solid var(--pen,#c33)}.bar{flex-wrap:wrap;gap:6px 14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><span>Nathan Makila · jumeau numérique</span><a href="index.html">Lire le portfolio classique →</a></div>
+  <div class="bar"><span>Nathan Makila · jumeau numérique</span><span class="langsw"><a href="?lang=fr" id="lf">FR</a> | <a href="?lang=en" id="le">EN</a></span><a href="index.html">Lire le portfolio classique →</a></div>
   <main>
     <h1>Une seule question.<br><mark>Je réponds.</mark></h1>
     <p class="sub">Ce jumeau est une IA : il répond d'après mes fiches de projet, avec leurs limites, et dit « ce n'est pas dans mes notes » quand il ne sait pas.</p>
@@ -92,9 +93,9 @@ footer a{border-bottom:1px solid var(--line);text-decoration:none}
     var md=document.querySelector("meta[name=description]"); if(md) md.setAttribute("content","One question, one answer: an AI answers from Nathan Makila's project notes, with their limits. Data scientist / AI engineer.");
     var set=function(sel,html){var el=document.querySelector(sel); if(el) el.innerHTML=html;};
     set(".bar span","Nathan Makila · digital twin");
-    set(".bar a","Read the classic portfolio →");
+    set(".bar>a","Read the classic portfolio →");
     set("h1","One question.<br><mark>I answer.</mark>");
-    set(".sub","This twin is an AI: it answers from my project notes, with their limits, and says \u201cit is not in my notes\u201d when it does not know. Its notes are in French, so it may answer in French.");
+    set(".sub","This twin is an AI: it answers from my project notes, with their limits, and says \u201cit is not in my notes\u201d when it does not know.");
     set("label[for=q]","Your question");
     q.placeholder="What did not work in your projects?"; q.maxLength=370;
     go.textContent="Ask";
@@ -103,6 +104,7 @@ footer a{border-bottom:1px solid var(--line);text-decoration:none}
     set("footer .hand","your turn.");
     var fl=document.querySelectorAll("footer a"); if(fl[0]) fl[0].textContent="portfolio";
   }
+  document.getElementById(EN?"le":"lf").setAttribute("aria-current","true");
   var kbText=null;
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function show(question,html,cls,src){
