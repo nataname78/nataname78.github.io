@@ -7,6 +7,7 @@
 "ce qui peut les faire mentir":"what could make them lie",
 "Master IA et science des données à aivancity. J'ai d'abord travaillé la donnée en entreprise (UIZ.CARE, Custeed, missions Power BI), puis je me suis tourné vers les systèmes d'IA : agents, RAG, modèles évalués avec rigueur. Je cherche un poste de data scientist ou d'ingénieur IA, en CDI, CDD ou mission, en Île-de-France ou à distance.":"Master's in AI and data science at aivancity. I started by working with data in companies (UIZ.CARE, Custeed, Power BI missions), then moved toward AI systems: agents, RAG, rigorously evaluated models. I am looking for a data scientist or AI engineer position, permanent, fixed-term or freelance, in Île-de-France or remote.",
 "Voir mon CV":"View my CV",
+"Poser une question à mon jumeau":"Ask my digital twin (in French)",
 "Expérience n°1 · IDS-XAI":"Experiment no. 1 · IDS-XAI",
 "Mon modèle détecte les attaques réseau à 97 %. Est-ce que je dois y croire ?":"My model detects network attacks at 97%. Should I believe it?",
 "Jeu d'origine, CIC-IDS2017":"Original dataset, CIC-IDS2017",
