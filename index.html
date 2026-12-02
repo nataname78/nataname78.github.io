@@ -85,6 +85,18 @@ h1 .u path{stroke:var(--pen);stroke-width:5;fill:none;stroke-linecap:round;strok
 .meter .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .meter .val{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:500 22px var(--mono);color:#fff;mix-blend-mode:normal;text-shadow:0 0 0 #000}
 .ticks{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--muted);margin-top:4px}
+
+.views{display:flex;gap:6px;margin:0 0 12px}
+.views button{font:600 12px var(--mono);letter-spacing:.04em;padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);cursor:pointer}
+.views button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.bal{display:none}.xp[data-view="bal"] .bal{display:block}.xp[data-view="bal"] .meter,.xp[data-view="bal"] .ticks{display:none}
+.bal svg{display:block;width:100%;height:auto;max-height:230px;overflow:visible}
+.bal .beam,.bal .pan{transition:transform 1.5s cubic-bezier(.34,1.56,.5,1)}
+.bal .t{font:500 12px var(--mono);fill:var(--muted)}.bal .v{font:700 20px var(--mono);fill:#fff}
+.bal .gap{font:600 13px var(--mono);fill:var(--pen)}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.bal .idle{transform-origin:160px 44px;animation:sway 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bal .beam,.bal .pan{transition:none}.bal .idle{animation:none}}
 .note{min-height:72px;margin-top:12px}
 .note .hand{display:block;transform:rotate(-1.5deg)}
 .note small{display:block;font:400 12.5px/1.4 var(--mono);color:var(--muted);margin-top:6px}
@@ -259,7 +271,7 @@ section{padding:56px 0}
       <div class="addr">nathanmakila28@gmail.com</div>
     </div>
 
-    <aside class="xp" aria-labelledby="xp-t">
+    <aside class="xp" aria-labelledby="xp-t" data-view="bal">
       <h2 id="xp-t">Expérience n°1 · IDS-XAI</h2>
       <p class="q">Mon modèle détecte les attaques réseau à 97 %. Est-ce que je dois y croire ?</p>
       <div class="seg" role="group" aria-label="Choix de la mesure">
@@ -267,6 +279,27 @@ section{padding:56px 0}
         <button type="button" data-i="1" aria-pressed="false"><span>Sans la variable « port de destination »</span><span>F1 0,961</span></button>
         <button type="button" data-i="2" aria-pressed="false"><span>Même pipeline, autre jeu : UNSW-NB15</span><span>F1 0,565</span></button>
       </div>
+      <div class="views" role="group" aria-label="Façon d'afficher la mesure"><button type="button" data-view="bal" aria-pressed="true">Balance</button><button type="button" data-view="bar" aria-pressed="false">Jauge</button></div>
+      <div class="bal"><svg viewBox="-24 0 368 208" role="img" aria-label="Balance : score annoncé contre score mesuré">
+        <path d="M160 44 V176 M118 180 H202" stroke="#0f2038" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <g class="idle"><g class="beam" id="beam" style="transform-origin:160px 44px">
+          <path d="M28 44 H292" stroke="#0f2038" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="160" cy="44" r="6" fill="#0f2038"/>
+          <g class="pan" id="panL" style="transform-origin:28px 44px">
+            <path d="M28 44 L-2 112 M28 44 L58 112" stroke="#0f2038" stroke-width="1.5" fill="none"/>
+            <path d="M-8 112 H64 Q56 132 28 132 Q0 132 -8 112 Z" fill="#fbfdfe" stroke="#0f2038" stroke-width="2"/>
+            <rect x="-4" y="84" width="64" height="28" rx="4" fill="#0f2038"/><text class="v" x="28" y="104" text-anchor="middle">0,972</text>
+            <text class="t" x="28" y="154" text-anchor="middle" id="tl">Annoncé</text>
+          </g>
+          <g class="pan" id="panR" style="transform-origin:292px 44px">
+            <path d="M292 44 L262 112 M292 44 L322 112" stroke="#0f2038" stroke-width="1.5" fill="none"/>
+            <path d="M256 112 H328 Q320 132 292 132 Q264 132 256 112 Z" fill="#fbfdfe" stroke="#0f2038" stroke-width="2"/>
+            <rect id="wR" x="260" y="84" width="64" height="28" rx="4" fill="#0f2038"/><text class="v" id="vR" x="292" y="104" text-anchor="middle">0,972</text>
+            <text class="t" x="292" y="154" text-anchor="middle" id="tr">Mesuré</text>
+          </g>
+        </g></g>
+        <text class="gap" id="gap" x="160" y="204" text-anchor="middle"></text>
+      </svg></div>
       <div class="meter" role="img" aria-label="Score F1 macro"><div class="fill" id="fill"></div><div class="val" id="val">0,972</div></div>
       <div class="ticks"><span>0</span><span>0,5</span><span>1,0</span></div>
       <div class="note" aria-live="polite"><span class="hand" id="hand"></span><small id="small"></small></div>
@@ -631,6 +664,7 @@ section{padding:56px 0}
     {v:0.961,t:"0,961",h:"−1,1 point. Pas zéro.",s:"Après retrait de « Destination Port » et réentraînement à l'identique. J'ai nommé une fuite, il peut en rester."},
     {v:0.565,t:"0,565",h:"Là, ça ne tient plus.",s:"Même pipeline sur UNSW-NB15. Trois réglages testés, de 0,558 à 0,565 : le réglage ne comble pas l'écart."}
   ];
+  var beam=document.getElementById('beam'),panL=document.getElementById('panL'),panR=document.getElementById('panR');
   var fill=document.getElementById('fill'),val=document.getElementById('val'),hand=document.getElementById('hand'),small=document.getElementById('small');
   var btns=[].slice.call(document.querySelectorAll('.seg button'));
   function show(i){
@@ -639,9 +673,19 @@ section{padding:56px 0}
     val.textContent=s.t;
     val.style.color=(s.v>0.12)?'#fff':'#0f2038';
     hand.textContent=s.h; small.textContent=s.s;
+    var d=0.972-s.v, ang=-d*40;
+    beam.style.transform='rotate('+ang+'deg)';
+    panL.style.transform='rotate('+(-ang)+'deg)'; panR.style.transform='rotate('+(-ang)+'deg)';
+    document.getElementById('vR').textContent=s.t;
+    document.getElementById('wR').setAttribute('fill',s.v<0.7?'#cf3a2c':'#0f2038');
+    document.getElementById('tr').textContent=['Même mesure','Sans le port','Autre jeu de données'][i];
+    document.getElementById('gap').textContent=d<0.0005?'':('écart −'+d.toFixed(3).replace('.',','));
+    beam.parentNode.classList.toggle('idle',i===0);
     btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
   }
   btns.forEach(function(b,k){b.addEventListener('click',function(){show(k);});});
+  var vb=[].slice.call(document.querySelectorAll('.views button')),xp=document.querySelector('.xp');
+  vb.forEach(function(b){b.addEventListener('click',function(){xp.setAttribute('data-view',b.getAttribute('data-view'));vb.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});});});
   show(0);
   fill.style.width='0%';
   requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width=(states[0].v*100)+'%';});});
