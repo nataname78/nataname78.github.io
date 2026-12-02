@@ -284,10 +284,10 @@ section{padding:56px 0}
         <dt>Question</dt><dd>Peut-on faire confiance à un agent qui lit des documents financiers ?</dd>
         <dt>Fait</dt><dd>RAG hybride BM25 + FAISS, agent ReAct, second contrôle contre les hallucinations. Il cite ses pages sources.</dd>
         <dt>Ce que j'ai trouvé</dt><dd>L'agent retrouve bien plus souvent le bon passage d'un PDF (0,58 → 0,83) et préfère refuser de répondre plutôt qu'inventer. Un point reste à corriger : la fidélité de ses réponses a baissé (0,57 → 0,51).</dd>
-        <dt>Résultat</dt><dd class="res">précision du contexte 0,58 → 0,83<br>26 tests automatisés</dd>
-        <dt>Suite</dt><dd>Dockerfile, intégration continue, jeu de 50 questions ou plus.</dd>
+        <dt>Résultat</dt><dd class="res">50 questions : 37/37 réponses justes, 13/13 refus<br>(rapport d'exemple de 2 pages)</dd>
+        <dt>Suite</dt><dd>Un gros corpus de PDF, un juge externe, la lecture des PDF scannés.</dd>
       </dl>
-      <button class="more" type="button" aria-expanded="false" aria-controls="d1" data-open="Replier" data-closed="Voir le détail"><span>Voir le détail</span><i>+</i></button><a class="go" href="https://github.com/nataname78/docsense">Voir le code</a>
+      <button class="more" type="button" aria-expanded="false" aria-controls="d1" data-open="Replier" data-closed="Voir le détail"><span>Voir le détail</span><i>+</i></button><a class="go" href="https://github.com/nataname78/docsense">Voir le code</a><a class="go" href="docsense.html">Voir la page du projet</a>
       <div class="detail" id="d1"><div class="inner"><div class="dbody">
         <div><h4>Ce que j'ai construit</h4><ul>
           <li>Lecture des PDF : texte avec PyMuPDF, tableaux avec pdfplumber, découpage en morceaux de 3 200 caractères.</li>
@@ -304,10 +304,10 @@ section{padding:56px 0}
           <p class="hint">La baisse de fidélité vient, d'après mes notes, d'erreurs de limite de débit pendant l'évaluation : une relance hors saturation donne 0,61.</p>
         </div>
         <div><h4>Ce qui reste limité</h4><ul>
-          <li>Seulement 12 questions : un résultat isolé pèse beaucoup.</li>
-          <li>Le même modèle (Mistral) génère les réponses et les juge : biais d'auto-évaluation.</li>
-          <li>Un seul corpus (LVMH 2022-2023), pas de Dockerfile ni d'intégration continue, pas d'OCR pour les PDF scannés.</li>
-          <li>Prévu : 50 questions ou plus, un juge externe, Docker, GitHub Actions, une démo en ligne.</li>
+          <li>Le jeu de 50 questions porte sur un document de 2 pages : rien n'est prouvé sur un gros corpus.</li>
+          <li>L'ancienne évaluation (12 questions) utilisait le même modèle pour générer et juger : biais d'auto-évaluation.</li>
+          <li>Pas d'OCR pour les PDF scannés. Dockerfile, intégration continue et démo en ligne sont en place.</li>
+          <li>Prévu : un gros corpus, un juge externe.</li>
         </ul></div>
         <div><h4>Compétences</h4><div class="t"><span>Python</span><span>RAG</span><span>FAISS</span><span>BM25</span><span>agents ReAct</span><span>évaluation LLM</span><span>pytest</span></div></div>
       </div></div></div>
