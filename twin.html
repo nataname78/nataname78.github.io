@@ -70,10 +70,31 @@ footer a{border-bottom:1px solid var(--line);text-decoration:none}
   // Adresse du relais (Cloudflare Worker). Vide : mode extraits, sans modèle.
   var ENDPOINT = window.TWIN_ENDPOINT || 'https://nathan-twin.nathanmakila28.workers.dev';
   var f=document.getElementById('f'),q=document.getElementById('q'),go=document.getElementById('go'),out=document.getElementById('out'),chips=document.getElementById('chips');
+  var qs=(location.search.match(/[?&]lang=(fr|en)/)||[])[1],lang;
+  try{ if(qs) localStorage.setItem("lang",qs); lang=qs||localStorage.getItem("lang")||"fr"; }catch(e){ lang=qs||"fr"; }
+  var EN=lang==="en";
+  function L(fr,en){return EN?en:fr}
+  if(EN){
+    document.documentElement.lang="en";
+    document.title="Ask Nathan Makila a question";
+    var md=document.querySelector("meta[name=description]"); if(md) md.setAttribute("content","One question, one answer: an AI answers from Nathan Makila's project notes, with their limits. Data scientist / AI engineer.");
+    var set=function(sel,html){var el=document.querySelector(sel); if(el) el.innerHTML=html;};
+    set(".bar span","Nathan Makila · digital twin");
+    set(".bar a","Read the classic portfolio →");
+    set("h1","One question.<br><mark>I answer.</mark>");
+    set(".sub","This twin is an AI: it answers from my project notes, with their limits, and says \u201cit is not in my notes\u201d when it does not know. Its notes are in French, so it may answer in French.");
+    set("label[for=q]","Your question");
+    q.placeholder="What did not work in your projects?"; q.maxLength=370;
+    go.textContent="Ask";
+    var cs=["What is your strongest project?","What did not work?","What job are you looking for?","Explain IDS-XAI in two sentences"];
+    [].forEach.call(chips.querySelectorAll("button"),function(b,i){b.textContent=cs[i]});
+    set("footer .hand","your turn.");
+    var fl=document.querySelectorAll("footer a"); if(fl[0]) fl[0].textContent="portfolio";
+  }
   var kbText=null;
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function show(question,html,cls,src){
-    out.innerHTML='<div class="ans '+(cls||'')+'"><p class="q">'+esc(question)+'</p>'+html+(src?'<p class="src">'+src+'</p>':'')+'<button type="button" class="again" id="again">Poser une autre question</button></div>';
+    out.innerHTML='<div class="ans '+(cls||'')+'"><p class="q">'+esc(question)+'</p>'+html+(src?'<p class="src">'+src+'</p>':'')+'<button type="button" class="again" id="again">'+L('Poser une autre question','Ask another question')+'</button></div>';
     document.getElementById('again').onclick=function(){out.innerHTML='';q.value='';q.focus();};
   }
   var ACC=new RegExp('['+String.fromCharCode(768)+'-'+String.fromCharCode(879)+']','g');
@@ -91,22 +112,22 @@ footer a{border-bottom:1px solid var(--line);text-decoration:none}
   }
   function fallback(question,why){
     return excerpts(question).then(function(ex){
-      if(!ex.length){show(question,'<p>Ce n\'est pas dans mes notes. Écrivez-moi : <a href="mailto:nathanmakila28@gmail.com">nathanmakila28@gmail.com</a>.</p>','err');return}
-      show(question,ex.map(function(e){return '<p>'+esc(e)+'</p>'}).join(''),'', 'Extraits de mes fiches. '+why);
-    }).catch(function(){show(question,'<p>Le jumeau ne répond pas pour le moment. Le <a href="index.html">portfolio classique</a> contient tout.</p>','err')});
+      if(!ex.length){show(question,'<p>'+L('Ce n\'est pas dans mes notes. Écrivez-moi :','That is not in my notes. Write to me:')+' <a href="mailto:nathanmakila28@gmail.com">nathanmakila28@gmail.com</a>.</p>','err');return}
+      show(question,ex.map(function(e){return '<p>'+esc(e)+'</p>'}).join(''),'', L('Extraits de mes fiches. ','Excerpts from my notes (in French). ')+why);
+    }).catch(function(){show(question,'<p>'+L('Le jumeau ne répond pas pour le moment. Le','The twin is not answering right now. The')+' <a href="index.html">'+L('portfolio classique','classic portfolio')+'</a> '+L('contient tout.','has everything.')+'</p>','err')});
   }
   function ask(question){
     question=question.trim(); if(!question) return;
     go.disabled=true; out.innerHTML='<div class="ans"><p class="q">'+esc(question)+'</p><p>…</p></div>';
     var p;
-    if(!ENDPOINT){ p=fallback(question,'Le mode conversation n\'est pas encore branché.'); }
-    else p=fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:question})})
+    if(!ENDPOINT){ p=fallback(question,L('Le mode conversation n\'est pas encore branché.','Conversation mode is not connected yet.')); }
+    else p=fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:(EN?'(Answer in English.) ':'')+question})})
       .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
       .then(function(x){
-        if(x.ok&&x.d.answer){show(question,x.d.answer.split(/\n{2,}/).map(function(a){return '<p>'+esc(a)+'</p>'}).join(''),'','Réponse d\'une IA à partir de mes fiches, pas de moi en direct. Le détail et les limites sont dans le <a href="index.html">portfolio</a>.')}
+        if(x.ok&&x.d.answer){show(question,x.d.answer.split(/\n{2,}/).map(function(a){return '<p>'+esc(a)+'</p>'}).join(''),'',L('Réponse d\'une IA à partir de mes fiches, pas de moi en direct. Le détail et les limites sont dans le <a href="index.html">portfolio</a>.','Answer from an AI, based on my notes, not from me live. Details and limits are in the <a href="index.html">portfolio</a>.'))}
         else if(x.d&&x.d.message&&x.d.error==='limit'||x.d&&x.d.error==='long'){show(question,'<p>'+esc(x.d.message)+'</p>','err')}
-        else return fallback(question,'Le mode conversation est indisponible.');
-      }).catch(function(){return fallback(question,'Le mode conversation est indisponible.')});
+        else return fallback(question,L('Le mode conversation est indisponible.','Conversation mode is unavailable.'));
+      }).catch(function(){return fallback(question,L('Le mode conversation est indisponible.','Conversation mode is unavailable.'))});
     p.then(function(){go.disabled=false});
   }
   f.addEventListener('submit',function(e){e.preventDefault();ask(q.value)});
