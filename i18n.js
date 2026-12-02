@@ -1,6 +1,8 @@
 /* Version anglaise : traduction côté navigateur. Français par défaut ; ?lang=en ou le bouton EN. */
 (function(){
   var EN={
+"Voir les démos vidéo (automatisations n8n)":"Watch the video demos (n8n automations)",
+"Quatre démos n8n en vidéo : voir les automatisations":"Four n8n demos on video: see the automations",
 "Relance automatique de factures impayées":"Automatic reminders for unpaid invoices",
 "5 factures fictives, un tri par retard : rappel amical jusqu'à 7 jours, relance de 8 à 30 jours, alerte au dirigeant au-delà de 30 jours. Résultat : 3 e-mails aux bons destinataires ; la facture payée et celle pas encore échue sont ignorées.":"5 fictional invoices, sorted by delay: friendly reminder up to 7 days, follow-up from 8 to 30 days, alert to the manager beyond 30 days. Result: 3 emails to the right recipients; the paid invoice and the one not yet due are ignored.",
 "Une règle simple, sans IA, volontairement.":"A simple rule, with no AI, on purpose.",
